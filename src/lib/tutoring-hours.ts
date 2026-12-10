@@ -3,11 +3,13 @@
  * When the current time (Eastern Time) falls inside any of these windows,
  * the bot stops accepting new chats and tells students to attend in person.
  *
- * Mirrored from the original Streamlit NuAnswers.py — same Mon-Fri 9-11am ET
- * window the BAP Nu Sigma chapter holds in person.
+ * The schedule is empty on purpose: NuAnswers is open 24/7 (decided
+ * 2026-12-09, ahead of finals). The original Streamlit bot paused
+ * Mon-Fri 9-11am ET. To bring a pause back, add windows below, e.g.
+ *   Monday: [{ start: "09:00", end: "11:00" }],
  *
- * To disable temporarily (e.g. for a demo), set TUTORING_HOURS_DISABLED=true
- * in Vercel environment variables.
+ * TUTORING_HOURS_DISABLED=true in Vercel environment variables also turns
+ * any schedule off without a code change.
  */
 
 type DayName =
@@ -21,13 +23,7 @@ type DayName =
 
 type Window = { start: string; end: string }; // "HH:MM" 24h
 
-export const TUTORING_HOURS: Partial<Record<DayName, Window[]>> = {
-  Monday: [{ start: "09:00", end: "11:00" }],
-  Tuesday: [{ start: "09:00", end: "11:00" }],
-  Wednesday: [{ start: "09:00", end: "11:00" }],
-  Thursday: [{ start: "09:00", end: "11:00" }],
-  Friday: [{ start: "09:00", end: "11:00" }],
-};
+export const TUTORING_HOURS: Partial<Record<DayName, Window[]>> = {};
 
 export type TutoringHoursStatus = {
   active: boolean; // true when bot should be blocked
