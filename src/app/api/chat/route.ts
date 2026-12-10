@@ -231,11 +231,11 @@ export async function POST(req: Request) {
       });
 
       // Bump message_count on the session.
-      const { data: counts } = await supabase
+      // With head:true Supabase returns the total in `count`, not in `data`.
+      const { count: total } = await supabase
         .from("messages")
         .select("id", { count: "exact", head: true })
         .eq("session_id", sessionIdForCallback);
-      const total = (counts as unknown as { count?: number })?.count;
       if (typeof total === "number") {
         await supabase
           .from("chat_sessions")
